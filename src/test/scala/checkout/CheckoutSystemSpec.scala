@@ -16,13 +16,25 @@ class CheckoutSystemSpec extends AnyFlatSpec with Matchers:
   }
 
   it should "calculate total for multiple items" in {
-    calculateTotal(List(Apple, Apple, Orange, Apple)) shouldBe BigDecimal("2.05")
+    calculateTotal(List(Apple, Apple, Orange, Apple)) shouldBe BigDecimal("1.45")
   }
 
   it should "return zero for empty basket" in {
     calculateTotal(List()) shouldBe BigDecimal("0.00")
   }
 
-  it should "calculate total for multiple oranges" in {
-    calculateTotal(List(Orange, Orange, Orange)) shouldBe BigDecimal("0.75")
+  it should "apply buy one get one free on apples" in {
+    calculateTotal(List(Apple, Apple)) shouldBe BigDecimal("0.60")
+    calculateTotal(List(Apple, Apple, Apple)) shouldBe BigDecimal("1.20")
+    calculateTotal(List(Apple, Apple, Apple, Apple)) shouldBe BigDecimal("1.20")
+  }
+
+  it should "apply 3 for 2 offer on oranges" in {
+    calculateTotal(List(Orange, Orange, Orange)) shouldBe BigDecimal("0.50")
+    calculateTotal(List(Orange, Orange, Orange, Orange)) shouldBe BigDecimal("0.75")
+    calculateTotal(List(Orange, Orange, Orange, Orange, Orange, Orange)) shouldBe BigDecimal("1.00")
+  }
+
+  it should "apply both offers together" in {
+    calculateTotal(List(Apple, Apple, Orange, Orange, Orange)) shouldBe BigDecimal("1.10")
   }
